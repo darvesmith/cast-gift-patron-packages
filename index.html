@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give a CAST Patron Package — Bay City CAST</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #222;
+    background: #f7f1e3;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 16px 16px 24px; }
+  .banner { width: 100%; border-radius: 8px; margin-bottom: 16px; display: block; }
+  h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 22px; margin: 0 0 4px; color: #990000; }
+  .intro { margin: 0 0 16px; color: #444; }
+  .intro a { color: #990000; }
+  fieldset { border: 0; margin: 0 0 16px; padding: 0; }
+  legend { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 17px; padding: 0; margin-bottom: 8px; }
+  .hint { font-size: 14px; color: #555; margin: 0 0 8px; }
+  .helper { font-size: 13px; color: #555; margin: -6px 0 12px; }
+  label.field { display: block; margin-bottom: 12px; }
+  label.field span { display: block; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; margin-bottom: 4px; }
+  label.field input, label.field textarea {
+    width: 100%;
+    font-size: 16px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #c9bfa5;
+    border-radius: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  label.field textarea { min-height: 90px; resize: vertical; }
+  label.field input:focus, label.field textarea:focus { outline: 2px solid #990000; outline-offset: 0; border-color: #990000; }
+  label.field.invalid input, label.field.invalid textarea { border-color: #990000; background: #fdf6f6; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    background: #fff;
+    border: 1px solid #d9cba8;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .choice input { width: 20px; height: 20px; flex: none; accent-color: #990000; }
+  .choice .cname { flex: 1; }
+  .choice .cname b { font-family: Georgia, 'Times New Roman', serif; }
+  .choice .cname .cdetail { display: block; font-size: 14px; color: #555; }
+  .choice:has(input:checked) { border-color: #990000; background: #fdf6f6; }
+  .choice.invalid { border-color: #990000; background: #fdf6f6; }
+  .warn {
+    border: 1px solid #990000;
+    background: #fdf6f6;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 0 0 16px;
+    font-size: 15px;
+  }
+  .warn b { color: #990000; }
+  .action {
+    display: block;
+    width: 100%;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 13px;
+    border: 0;
+    border-radius: 6px;
+    background: #990000;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+  }
+  .action:disabled { opacity: 0.6; cursor: default; }
+  .action.secondary { background: #fff; color: #990000; border: 1px solid #990000; margin-top: 10px; }
+  .msg { margin-top: 14px; font-size: 15px; }
+  .msg.err { color: #990000; font-weight: 700; }
+  #confirm { min-height: 650px; display: flex; flex-direction: column; justify-content: center; }
+  #confirm h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 24px; margin: 0 0 10px; color: #990000; }
+  #confirm p { margin: 0 0 8px; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="banner" src="https://drive.google.com/thumbnail?id=1wXwsRb8t6DBDrD8JAkJEZf05AHiSRetM&sz=w800" alt="CAST — Community Actors of South Texas">
+
+  <div id="form-view">
+    <h1>Give a CAST Patron Package</h1>
+    <p class="intro">Give someone a season of theatre for Christmas — a 2027 Season Patron Package, with tickets to every regular season production. Tell us who it&rsquo;s for, and we&rsquo;ll email <b>you</b> a printable gift certificate to put under the tree. We never email the recipient — not before Christmas, not after — until you tell us the gift has been given.</p>
+
+    <form id="gift-form" novalidate>
+      <fieldset>
+        <legend>About you (the gift giver)</legend>
+        <label class="field" id="f-giver-name">
+          <span>Your Name</span>
+          <input id="giver-name" type="text" autocomplete="name" required>
+        </label>
+        <label class="field" id="f-giver-email">
+          <span>Your Email</span>
+          <input id="giver-email" type="email" autocomplete="email" inputmode="email" required>
+        </label>
+        <p class="helper">Your printable certificate goes to this address.</p>
+        <label class="field" id="f-giver-phone">
+          <span>Your Mobile (optional)</span>
+          <input id="giver-phone" type="tel" autocomplete="tel" inputmode="tel">
+        </label>
+        <p class="helper">So we can reach you about transferring the package after Christmas.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Who&rsquo;s it for?</legend>
+        <label class="field" id="f-recipient-name">
+          <span>Recipient&rsquo;s Name</span>
+          <input id="recipient-name" type="text" autocomplete="off" required>
+        </label>
+        <label class="field" id="f-recipient-email">
+          <span>Recipient&rsquo;s Email</span>
+          <input id="recipient-email" type="email" autocomplete="off" inputmode="email" required>
+        </label>
+        <p class="helper">This stays in our gift log only. We never email the recipient before Christmas.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Which package?</legend>
+        <p class="hint">Pick the package you&rsquo;d like to give.</p>
+        <label class="choice"><input type="radio" name="tier" value="ensemble"> <span class="cname"><b>Ensemble — $150</b><span class="cdetail">1 ticket to each regular season production</span></span></label>
+        <label class="choice"><input type="radio" name="tier" value="rising-star"> <span class="cname"><b>Rising Star — $300</b><span class="cdetail">2 tickets to each regular season production</span></span></label>
+        <label class="choice"><input type="radio" name="tier" value="headliner"> <span class="cname"><b>Headliner — $500</b><span class="cdetail">3 tickets to each regular season production, plus complimentary concession coupons</span></span></label>
+        <label class="choice"><input type="radio" name="tier" value="star"> <span class="cname"><b>Star — $1,000</b><span class="cdetail">4 tickets to each regular season production, plus complimentary concession coupons</span></span></label>
+        <label class="choice"><input type="radio" name="tier" value="super-star"> <span class="cname"><b>Super Star — $2,000</b><span class="cdetail">5 tickets to each regular season production, plus complimentary concession coupons</span></span></label>
+        <label class="choice"><input type="radio" name="tier" value="benefactor"> <span class="cname"><b>Benefactor — $3,000</b><span class="cdetail">6 tickets to each regular season production, plus complimentary concession coupons</span></span></label>
+      </fieldset>
+
+      <div class="warn" id="warn-box">
+        <b>Please read — this keeps the surprise safe:</b> after this form you&rsquo;ll buy the package on Zeffy using <b>your</b> name and <b>your</b> email address — <b>not</b> the recipient&rsquo;s. Zeffy emails whoever buys, so if the recipient&rsquo;s name or email goes into Zeffy, they&rsquo;ll get the confirmation and the surprise is spoiled. Once Christmas is over and you tell us the gift has been given, we&rsquo;ll transfer the package to them.
+        <label class="choice" id="c-understand" style="margin-top: 10px; margin-bottom: 0;"><input type="checkbox" id="understand"> <span class="cname">I understand — I&rsquo;ll buy on Zeffy with my name and my email.</span></label>
+      </div>
+
+      <button class="action" type="submit" id="submit-btn">Get my printable certificate</button>
+      <p class="msg err" id="msg" role="status"></p>
+    </form>
+  </div>
+
+  <div id="confirm" style="display:none">
+    <h2>Thank you!</h2>
+    <p id="confirm-text">Your printable certificate is on its way to your email.</p>
+    <p><b>Next step — buy the package on Zeffy.</b> Use <b>your</b> name and <b>your</b> email address, not the recipient&rsquo;s, so the surprise stays safe.</p>
+    <a class="action" id="zeffy-btn" href="https://www.zeffy.com/ticketing/2027-cast-patron-packages-2" target="_blank" rel="noopener">Buy the package on Zeffy</a>
+    <p style="margin-top: 14px;">After Christmas, just reply to the certificate email to let us know the gift has been given, and we&rsquo;ll put your loved one on the patron list.</p>
+    <p>Questions? Write to us at <a href="mailto:info@baycitycast.com">info@baycitycast.com</a>.</p>
+    <button class="action secondary" type="button" id="another-btn">Give another package</button>
+  </div>
+</div>
+
+<script>
+// Filled in at deploy time with the live Apps Script exec URL.
+// (Preview builds leave this as the placeholder — the submit handler
+// below shows the confirmation without sending anything.)
+var BACKEND_URL = 'https://script.google.com/macros/s/AKfycbwE-l4bXPSlGPnBLCDn2bKubdfBRNeCwxIGKPfc8ed8y2KJuFCNb6FunLssB8dCiPFYjQ/exec';
+var ZEFFY_URL = 'https://www.zeffy.com/ticketing/2027-cast-patron-packages-2';
+
+var $ = function (id) { return document.getElementById(id); };
+
+function digitsOnly(s) { return (s || '').replace(/\D/g, ''); }
+function formatPhone(d) {
+  return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6, 10);
+}
+
+function setInvalid(id, bad) {
+  $(id).classList.toggle('invalid', !!bad);
+  return !bad;
+}
+
+function callBackend(params) {
+  // Same pattern as the volunteer forms: plain fetch with no Google
+  // credentials (so multi-account phones don't break), JSONP fallback.
+  var qs = Object.keys(params).map(function (k) {
+    return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+  }).join('&');
+  return fetch(BACKEND_URL + '?' + qs, { credentials: 'omit' })
+    .then(function (r) { return r.json(); })
+    .catch(function () {
+      return new Promise(function (resolve, reject) {
+        var cb = 'gift_cb_' + Math.floor(Math.random() * 1e9);
+        window[cb] = function (data) {
+          delete window[cb];
+          s.remove();
+          resolve(data);
+        };
+        var s = document.createElement('script');
+        s.onerror = function () { delete window[cb]; s.remove(); reject(new Error('backend unreachable')); };
+        s.src = BACKEND_URL + '?' + qs + '&callback=' + cb;
+        document.body.appendChild(s);
+      });
+    });
+}
+
+var TIER_LABELS = {
+  'ensemble': 'Ensemble — $150',
+  'rising-star': 'Rising Star — $300',
+  'headliner': 'Headliner — $500',
+  'star': 'Star — $1,000',
+  'super-star': 'Super Star — $2,000',
+  'benefactor': 'Benefactor — $3,000'
+};
+
+$('gift-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var msg = $('msg');
+  msg.textContent = '';
+
+  var giverName = $('giver-name').value.trim();
+  var giverEmail = $('giver-email').value.trim();
+  var giverPhoneDigits = digitsOnly($('giver-phone').value);
+  var recipientName = $('recipient-name').value.trim();
+  var recipientEmail = $('recipient-email').value.trim();
+  var tier = (document.querySelector('input[name="tier"]:checked') || {}).value || '';
+  var understood = $('understand').checked;
+
+  var ok = true;
+  ok = setInvalid('f-giver-name', !giverName) && ok;
+  ok = setInvalid('f-giver-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(giverEmail)) && ok;
+  ok = setInvalid('f-giver-phone', !!$('giver-phone').value.trim() && giverPhoneDigits.length !== 10) && ok;
+  ok = setInvalid('f-recipient-name', !recipientName) && ok;
+  ok = setInvalid('f-recipient-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) && ok;
+  var tierOk = !!tier;
+  document.querySelectorAll('input[name="tier"]').forEach(function (c) {
+    c.closest('.choice').classList.toggle('invalid', !tierOk);
+  });
+  ok = tierOk && ok;
+  $('c-understand').classList.toggle('invalid', !understood);
+  ok = understood && ok;
+
+  if (!ok) {
+    msg.textContent = 'Please check the highlighted fields and try again.';
+    var bad = document.querySelector('.field.invalid input, .choice.invalid input');
+    if (bad) bad.focus();
+    return;
+  }
+
+  var btn = $('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  msg.textContent = '';
+
+  callBackend({
+    action: 'submitGift',
+    giverName: giverName,
+    giverEmail: giverEmail,
+    giverPhone: giverPhoneDigits ? formatPhone(giverPhoneDigits) : '',
+    recipientName: recipientName,
+    recipientEmail: recipientEmail,
+    tier: tier
+  }).then(function (res) {
+    if (!res || !res.ok) throw new Error((res && res.error) || 'send failed');
+    $('confirm-text').textContent = 'Thanks, ' + giverName.split(' ')[0] + ' — your printable ' + TIER_LABELS[tier] + ' certificate is on its way to ' + giverEmail + '.';
+    $('zeffy-btn').textContent = 'Buy the ' + TIER_LABELS[tier] + ' package on Zeffy';
+    $('form-view').style.display = 'none';
+    $('confirm').style.display = 'flex';
+    window.scrollTo(0, 0);
+  }).catch(function () {
+    msg.textContent = 'Something went wrong. Please try again, or email us directly at info@baycitycast.com.';
+    btn.disabled = false;
+    btn.textContent = 'Get my printable certificate';
+  });
+});
+
+$('another-btn').addEventListener('click', function () {
+  $('gift-form').reset();
+  $('submit-btn').disabled = false;
+  $('submit-btn').textContent = 'Get my printable certificate';
+  $('confirm').style.display = 'none';
+  $('form-view').style.display = 'block';
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
